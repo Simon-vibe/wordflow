@@ -32,6 +32,11 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
+.env.production
+
+# Wrangler local D1 state
+.wrangler/
 
 # typescript
 *.tsbuildinfo

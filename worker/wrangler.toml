@@ -1,0 +1,20 @@
+name = "wordflow-worker"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+account_id = "da0ab911c7e8a0a53a913ebe689b66e9"
+
+[vars]
+ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wordflow-db"
+database_id = "11e7d1cc-8a81-413b-acee-9b7e5d9474ab"
+
+[ai]
+binding = "AI"
+
+[dev]
+port = 8787
