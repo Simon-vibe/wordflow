@@ -21,7 +21,12 @@ app.use('/*', cors({
     if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
       return origin; // allow any local dev port
     }
-    const allowed = ['https://wordflow.app', 'https://wordflow.pages.dev'];
+    const allowed = [
+      'https://wordflow.stylishlamb.com',   // custom domain (production)
+      'https://wordflow-5ze.pages.dev',      // pages.dev main domain
+    ];
+    // Also allow all Cloudflare Pages preview deployment URLs (*.wordflow-5ze.pages.dev)
+    if (origin.endsWith('.wordflow-5ze.pages.dev')) return origin;
     return allowed.includes(origin) ? origin : null;
   },
   allowHeaders: ['Content-Type', 'Authorization', 'X-Word-Id'],
