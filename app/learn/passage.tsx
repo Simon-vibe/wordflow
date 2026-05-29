@@ -3,9 +3,51 @@ import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useTaskStore } from '../../src/store/useTaskStore';
+import { useAuthStore } from '../../src/store/useAuthStore';
 import { aiApi } from '../../src/lib/api';
 import { isOnline } from '../../src/lib/sync';
 import type { AIPassage, TaskWord } from '../../src/types';
+
+// ─── Guest upgrade prompt ─────────────────────────────────────────────────────
+
+function GuestUpgradePrompt({ onFinish }: { onFinish: () => void }) {
+  return (
+    <SafeAreaView className="flex-1 bg-slate-900">
+      <View className="flex-1 px-6 justify-center items-center">
+        <Text className="text-5xl mb-6">✨</Text>
+        <Text className="text-white text-2xl font-bold text-center mb-3">
+          解锁 AI 通关短文
+        </Text>
+        <Text className="text-slate-400 text-base text-center leading-7 mb-8 px-2">
+          注册账号后即可享受专属 AI 为你量身定制的英语短文，让今天学的单词在真实语境中活起来。
+        </Text>
+
+        <View className="w-full gap-3">
+          <TouchableOpacity
+            onPress={() => router.push('/(auth)/register')}
+            className="bg-indigo-600 rounded-2xl py-4 items-center shadow-lg"
+          >
+            <Text className="text-white font-bold text-base">🚀 立即注册，免费体验</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => router.push('/(auth)/login')}
+            className="bg-slate-800 rounded-2xl py-4 items-center border border-slate-700"
+          >
+            <Text className="text-slate-300 font-semibold text-base">已有账号，去登录</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={onFinish}
+            className="py-3 items-center"
+          >
+            <Text className="text-slate-500 text-sm">跳过，完成今日课程 →</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
 
 function HighlightText({
   passage,
@@ -57,10 +99,21 @@ function HighlightText({
 
 export default function PassageScreen() {
   const { task, advancePhase } = useTaskStore();
+  const { isGuest } = useAuthStore();
   const [passage, setPassage] = useState<AIPassage | null>(null);
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
   const [apiFailed, setApiFailed] = useState(false);
+
+  function handleFinishGuest() {
+    advancePhase('result');
+    router.replace('/learn/result');
+  }
+
+  // Guests cannot use AI features — show upgrade prompt
+  if (isGuest) {
+    return <GuestUpgradePrompt onFinish={handleFinishGuest} />;
+  }
 
   // Use completed_words (saved during recognize phase) for the passage
   // Fall back to word_queue if available (e.g. task resumed mid-recognize)
