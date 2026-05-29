@@ -10,7 +10,7 @@ import { useAuthStore } from '../../src/store/useAuthStore';
 export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { register, isLoading, error, clearError } = useAuthStore();
+  const { register, skipLogin, isLoading, error, clearError } = useAuthStore();
 
   async function handleRegister() {
     if (!email.trim() || !password) return;
@@ -92,6 +92,14 @@ export default function RegisterScreen() {
               </TouchableOpacity>
             </Link>
           </View>
+
+          {/* Skip / Guest mode */}
+          <TouchableOpacity
+            onPress={async () => { await skipLogin(); router.replace('/(tabs)'); }}
+            className="mt-5 items-center py-2"
+          >
+            <Text className="text-slate-500 text-sm">先跳过，以游客身份体验 →</Text>
+          </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>

@@ -7,7 +7,7 @@ import { useSettingsStore } from '../../src/store/useSettingsStore';
 const DAILY_OPTIONS = [5, 10, 20, 30, 50];
 
 export default function SettingsScreen() {
-  const { user, logout } = useAuthStore();
+  const { user, isGuest, logout } = useAuthStore();
   const { settings, updateSettings } = useSettingsStore();
 
   function handleLogout() {
@@ -30,6 +30,32 @@ export default function SettingsScreen() {
         <View className="px-6 pt-6 pb-4">
           <Text className="text-2xl font-bold text-white">设置</Text>
         </View>
+
+        {/* Guest mode cloud sync banner */}
+        {isGuest && (
+          <View className="px-6 mb-5">
+            <View className="bg-indigo-500/10 border border-indigo-500/30 rounded-2xl p-5">
+              <Text className="text-indigo-300 font-bold text-base mb-1">☁️ 开启云端同步</Text>
+              <Text className="text-slate-400 text-sm leading-5 mb-4">
+                你当前以游客身份使用。注册账号后，学习数据将自动云端备份，并可在多设备间同步。
+              </Text>
+              <View className="flex-row gap-3">
+                <TouchableOpacity
+                  onPress={() => router.push('/(auth)/register')}
+                  className="flex-1 bg-indigo-600 rounded-xl py-3 items-center"
+                >
+                  <Text className="text-white font-semibold text-sm">立即注册</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => router.push('/(auth)/login')}
+                  className="flex-1 bg-slate-700 rounded-xl py-3 items-center"
+                >
+                  <Text className="text-slate-300 font-semibold text-sm">已有账号登录</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        )}
 
         {/* Daily mode */}
         <View className="px-6 mb-5">
@@ -76,22 +102,24 @@ export default function SettingsScreen() {
           </View>
         )}
 
-        {/* Account */}
-        <View className="px-6 mb-5">
-          <Text className="text-slate-400 text-xs uppercase tracking-wider mb-3">账号</Text>
-          <View className="bg-slate-800 rounded-2xl overflow-hidden">
-            <View className="px-5 py-4 border-b border-slate-700">
-              <Text className="text-slate-400 text-xs mb-1">当前登录邮箱</Text>
-              <Text className="text-white">{user?.email}</Text>
+        {/* Account (only for logged-in users) */}
+        {user && (
+          <View className="px-6 mb-5">
+            <Text className="text-slate-400 text-xs uppercase tracking-wider mb-3">账号</Text>
+            <View className="bg-slate-800 rounded-2xl overflow-hidden">
+              <View className="px-5 py-4 border-b border-slate-700">
+                <Text className="text-slate-400 text-xs mb-1">当前登录邮箱</Text>
+                <Text className="text-white">{user?.email}</Text>
+              </View>
+              <TouchableOpacity
+                onPress={handleLogout}
+                className="px-5 py-4"
+              >
+                <Text className="text-red-400 font-medium">退出登录</Text>
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity
-              onPress={handleLogout}
-              className="px-5 py-4"
-            >
-              <Text className="text-red-400 font-medium">退出登录</Text>
-            </TouchableOpacity>
           </View>
-        </View>
+        )}
 
         {/* About */}
         <View className="px-6">

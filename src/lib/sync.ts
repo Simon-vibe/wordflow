@@ -1,5 +1,5 @@
 import NetInfo from '@react-native-community/netinfo';
-import { pendingStorage, progressStorage } from './storage';
+import { pendingStorage, progressStorage, tokenStorage } from './storage';
 import { progressApi } from './api';
 import type { WordProgress } from '../types';
 
@@ -12,6 +12,10 @@ function mergeRecord(local: WordProgress, remote: WordProgress): WordProgress {
 // ─── Upload pending records ───────────────────────────────────────────────────
 
 export async function uploadPending(): Promise<boolean> {
+  // Don't upload if not logged in (guest mode)
+  const token = await tokenStorage.get();
+  if (!token) return false;
+
   const pending = await pendingStorage.getAll();
   if (pending.length === 0) return true;
 
@@ -21,6 +25,15 @@ export async function uploadPending(): Promise<boolean> {
     return true;
   }
   return false;
+}
+
+// ─── Sync all local data after login/register (guest → user upgrade) ──────────
+
+export async function syncAfterLogin(_token: string): Promise<void> {
+  // Step 1: Upload all locally accumulated pending records
+  await uploadPending();
+  // Step 2: Pull server records and merge with local
+  await fullSync();
 }
 
 // ─── Full sync (new device or next-day open) ─────────────────────────────────

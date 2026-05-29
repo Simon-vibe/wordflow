@@ -4,7 +4,7 @@ import { useAuthStore } from '../src/store/useAuthStore';
 import { View, ActivityIndicator } from 'react-native';
 
 export default function Index() {
-  const { user, isLoading } = useAuthStore();
+  const { user, isGuest, isLoading } = useAuthStore();
 
   if (isLoading) {
     return (
@@ -14,9 +14,11 @@ export default function Index() {
     );
   }
 
-  if (!user) {
-    return <Redirect href="/(auth)/login" />;
+  // Both logged-in users and guests go to the main app
+  if (user || isGuest) {
+    return <Redirect href="/(tabs)" />;
   }
 
-  return <Redirect href="/(tabs)" />;
+  return <Redirect href="/(auth)/login" />;
 }
+
