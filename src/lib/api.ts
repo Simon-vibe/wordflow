@@ -1,7 +1,7 @@
 import { tokenStorage } from './storage';
 import type { ApiResponse, Wordlist, Word, WordProgress, UserProfile, UserSettings, AIPassage, QuizQuestion } from '../types';
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'https://api.wordflow.app';
+const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'https://wordflow-worker.simonvibe.workers.dev';
 
 // ─── HTTP helper ──────────────────────────────────────────────────────────────
 
