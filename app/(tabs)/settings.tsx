@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Alert, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useAuthStore } from '../../src/store/useAuthStore';
@@ -11,6 +11,13 @@ export default function SettingsScreen() {
   const { settings, updateSettings } = useSettingsStore();
 
   function handleLogout() {
+    if (Platform.OS === 'web') {
+      // Alert.alert is a no-op on web — use native browser confirm dialog
+      if (window.confirm('确定要退出登录吗？本地学习数据会保留。')) {
+        logout().then(() => router.replace('/(auth)/login'));
+      }
+      return;
+    }
     Alert.alert('退出登录', '确定要退出登录吗？本地学习数据会保留。', [
       { text: '取消', style: 'cancel' },
       {
