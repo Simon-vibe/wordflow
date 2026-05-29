@@ -130,7 +130,7 @@ export default function PassageScreen() {
             <Text className="text-slate-300 leading-6">
               {offline
                 ? '短文暂时无法生成。以下是今天学的词——你已经完成了填空测试，做得很好！'
-                : 'AI 短文生成失败。以下是今天学的词——你已经完成了填空测试，做得很好！'}
+                : '短文生成失败'}
             </Text>
             <View className="gap-3 mt-2">
               {sessionWords.slice(0, 10).map((tw) => (

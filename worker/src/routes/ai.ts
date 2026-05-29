@@ -4,7 +4,7 @@ import { requireAuth } from '../middleware/auth';
 
 const ai = new Hono<{ Bindings: Env }>();
 
-ai.use('/*', requireAuth);
+// Note: AI generation routes do NOT require auth — guests can also generate passages and questions.
 
 // ─── Cloudflare AI helper ─────────────────────────────────────────────────────
 
